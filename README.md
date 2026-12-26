@@ -29,8 +29,8 @@ The game is packaged as a Capacitor Android app (Android Studio and Android SDK 
 npm install
 npm run android:add       # first time only; creates the native Android project
 npm run android:sync      # rebuilds bundled offline web assets and syncs Android
+npm run android:build     # syncs and builds the debug APK (prefers Java 21)
 npm run android:open      # open in Android Studio, or use Gradle below
-cd android && ./gradlew assembleDebug
 ```
 
 The debug APK is generated at `android/app/build/outputs/apk/debug/app-debug.apk`. For release distribution, configure signing in Android Studio. No network connection is required during play.
@@ -43,4 +43,3 @@ The debug APK is generated at `android/app/build/outputs/apk/debug/app-debug.apk
 - Keyboard: WASD/arrows to move, `E`/Enter to interact, Shift to run.
 
 This first playable slice includes 30 autonomous residents, a compact town, 10 jobs, vehicle driving, bank, rental/purchase housing, needs, business, offline saving and a day/night cycle. It is a deliberately scoped foundation rather than a claim that the much larger requested full-life simulation is already complete.
-
