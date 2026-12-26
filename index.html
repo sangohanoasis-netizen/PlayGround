@@ -128,10 +128,10 @@ document.querySelector('#use').onclick=interact;document.querySelector('#vehicle
 let simAccum=0;function frame(now){let dt=Math.min(.05,(now-last)/1000);last=now;simAccum+=dt;update(dt);drawWorld();requestAnimationFrame(frame)}requestAnimationFrame(frame);
 if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./service-worker.js').catch(()=>{})}
 if(!sessionStorage.getItem('riviere-intro')){document.querySelector('#help').classList.add('open');sessionStorage.setItem('riviere-intro','1')}
-})();
-</script></body></html>
 function updateHUD(){document.querySelector('#cash').textContent=Math.floor(state.money).toLocaleString('fr-FR')+' €';const n=document.querySelector('#needs');n.innerHTML=`<div class="statline"><span>Faim</span><span>${Math.round(state.hunger)}%</span></div><div class="meter"><i style="width:${state.hunger}%"></i></div><div class="statline"><span>Énergie</span><span>${Math.round(state.energy)}%</span></div><div class="meter"><i class="orange" style="width:${state.energy}%"></i></div>`;let h=Math.floor(state.minutes/60)%24,m=Math.floor(state.minutes%60);document.querySelector('#clock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+' · '+['LUN','MAR','MER','JEU','VEN','SAM','DIM'][(state.day-1)%7];
  let b=blocks.find(q=>state.x>q.x-24&&state.x<q.x+q.w+24&&state.y>q.y-24&&state.y<q.y+q.h+24);let npc=people.find(p=>Math.hypot(p.x-state.x,p.y-state.y)<56);let car=cars.find(p=>Math.hypot(p.x-state.x,p.y-state.y)<55);nearby=npc?{type:'npc',obj:npc}:car?{type:'car',obj:car}:b?{type:'building',obj:b}:null;
  document.querySelector('#interaction').classList.toggle('on',!!nearby);document.querySelector('#interaction').textContent=nearby?(nearby.type==='npc'?`Parler à ${nearby.obj.name}`:nearby.type==='car'?`Monter dans la ${nearby.obj.name}`:`${nearby.obj.name} · Agir`):'';
  let title=state.inside?'Intérieur · '+state.inside:(b?.name||'Centre-ville');if(state.vehicle)title='En voiture · '+(b?.name||'Rivière');document.querySelector('#location').innerHTML=`<span>⌖</span><b>${title}</b> <small>· Rivière</small>`;
 }
+})();
+</script></body></html>
