@@ -1,0 +1,9 @@
+{
+  "appId": "com.riviere.realiferp",
+  "appName": "Real Life RP — Rivière",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
