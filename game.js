@@ -47,4 +47,3 @@ setInterval(()=>{if(player.interactions>=2&&!player.firstMission){player.firstMi
 setInterval(()=>{if(!dialogOpen)save()},60000);
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 requestAnimationFrame(draw);
-})();
