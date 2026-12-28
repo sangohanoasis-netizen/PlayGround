@@ -1,0 +1,21 @@
+{
+  "name": "Chinatown Life RP",
+  "short_name": "Chinatown Life",
+  "description": "Une vie à inventer dans Chinatown, hors ligne.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#101715",
+  "theme_color": "#111715",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
